@@ -74,9 +74,14 @@ public class ClasseDao implements Dao<Classe, String> {
     public boolean supprimer(String code) {
         Classe classe = trouverObligatoire(code);
         try (Session session = ouvrir()) {
-            // A activer lorsque l'entite Talibe sera presente dans l'application :
-            // verifier qu'aucun talibe n'est rattache a cette classe avant suppression
-            // (sinon lever SuppressionImpossibleException).
+            Long nbTalibes = session.createQuery(
+                            "select count(t) from Talibe t where t.classe.code = :c", Long.class)
+                    .setParameter("c", code)
+                    .getSingleResult();
+            if (nbTalibes > 0) {
+                throw new SuppressionImpossibleException(
+                        "Suppression impossible : cette classe contient " + nbTalibes + " talibe(s).");
+            }
             Transaction tx = session.beginTransaction();
             session.remove(session.merge(classe));
             tx.commit();

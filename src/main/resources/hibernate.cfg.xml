@@ -23,6 +23,8 @@
         <!-- Classes annotees a enregistrer -->
         <mapping class="sn.l2gl.baba.daara.model.models.Maitre"/>
         <mapping class="sn.l2gl.baba.daara.model.models.Classe"/>
+        <mapping class="sn.l2gl.baba.daara.model.models.Talibe"/>
+        <mapping class="sn.l2gl.baba.daara.model.models.Progression"/>
 
     </session-factory>
 </hibernate-configuration>
