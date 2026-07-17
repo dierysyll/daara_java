@@ -1,5 +1,6 @@
 package sn.l2gl.baba.daara.view;
 
+import sn.l2gl.baba.daara.controller.ClasseController;
 import sn.l2gl.baba.daara.controller.MaitreController;
 import sn.l2gl.baba.daara.util.HibernateUtil;
 
@@ -19,9 +20,11 @@ public class AppDaara {
 
     // VUES (affichees une a la fois comme page centrale)
     private final MaitreView maitreView = new MaitreView();
+    private final ClasseView classeView = new ClasseView();
 
     // CONTROLEURS (branchent les ecouteurs sur les vues, agissent sur les DAO)
     private final MaitreController maitreController = new MaitreController(maitreView);
+    private final ClasseController classeController = new ClasseController(classeView);
 
     public AppDaara() {
         JFrame fenetre = new JFrame("Gestion d'une Daara \u2014 Hibernate + Swing (MVC)");
@@ -57,9 +60,12 @@ public class AppDaara {
 
         JMenu menuAffichage = new JMenu("Affichage");
         JMenuItem itemMaitres = new JMenuItem("Maitres");
+        JMenuItem itemClasses = new JMenuItem("Classes");
         // Chaque item remplace la page centrale par la vue correspondante.
         itemMaitres.addActionListener(e -> afficherMaitres(fenetre));
+        itemClasses.addActionListener(e -> afficherClasses(fenetre));
         menuAffichage.add(itemMaitres);
+        menuAffichage.add(itemClasses);
 
         JMenu menuAide = new JMenu("Aide");
         JMenuItem itemDocumentation = new JMenuItem("Documentation");
@@ -80,6 +86,11 @@ public class AppDaara {
     private void afficherMaitres(JFrame fenetre) {
         maitreController.rafraichir();
         afficherPage(fenetre, maitreView);
+    }
+
+    private void afficherClasses(JFrame fenetre) {
+        classeController.rafraichir();
+        afficherPage(fenetre, classeView);
     }
 
     // ----- Pages « Aide » ----------------------------------------------------
@@ -149,6 +160,7 @@ public class AppDaara {
 
     private void rafraichirTout() {
         maitreController.rafraichir();
+        classeController.rafraichir();
     }
 
     private void quitter(JFrame fenetre) {

@@ -22,6 +22,7 @@
 
         <!-- Classes annotees a enregistrer -->
         <mapping class="sn.l2gl.baba.daara.model.models.Maitre"/>
+        <mapping class="sn.l2gl.baba.daara.model.models.Classe"/>
 
     </session-factory>
 </hibernate-configuration>

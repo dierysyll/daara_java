@@ -77,9 +77,14 @@ public class MaitreDao implements Dao<Maitre, String> {
     public boolean supprimer(String matricule) {
         Maitre maitre = trouverObligatoire(matricule);
         try (Session session = ouvrir()) {
-            // A activer lorsque l'entite Classe sera presente dans l'application :
-            // verifier qu'aucune classe n'est encadree par ce maitre avant suppression
-            // (sinon lever SuppressionImpossibleException).
+            Long nbClasses = session.createQuery(
+                            "select count(c) from Classe c where c.maitre.matricule = :m", Long.class)
+                    .setParameter("m", matricule)
+                    .getSingleResult();
+            if (nbClasses > 0) {
+                throw new SuppressionImpossibleException(
+                        "Suppression impossible : ce maitre encadre " + nbClasses + " classe(s).");
+            }
             Transaction tx = session.beginTransaction();
             session.remove(session.merge(maitre));
             tx.commit();
