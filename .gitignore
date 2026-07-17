@@ -1,0 +1,10 @@
+# Compilation Maven
+target/
+
+# Fichiers IDE
+.idea/
+*.iml
+.vscode/
+
+# Fichiers systeme
+.DS_Store
